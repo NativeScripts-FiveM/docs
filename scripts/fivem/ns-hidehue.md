@@ -34,7 +34,7 @@ A clown NPC in Legion Square opens the same panel, for players who never read co
 
 Seekers paint in that copy too, on their own body and their own atlas. It is warpaint rather than camouflage — nothing about a seeker is meant to be hidden — and it is the reason the hide phase is not dead time for them. The paint stays on for the hunt; the brush does not.
 
-**Decoys.** Each hider gets one decoy per round. Pick it from the pose wheel and a copy of your body — same paint, same pose — stays where you stand while you walk away. A seeker who shoots it wastes the shot (in Sharpshooter it costs a real one), the decoy bursts in confetti, and you are told who fell for it, with a score bonus. Set the number per round, or turn decoys off, in `Config.Decoy`.
+**Decoys.** Each hider gets one decoy per round. Pick it from the pose wheel and a copy of your body — same paint, same pose — stays where you stand while you walk away. The copy keeps the paint you had when you placed it, so repainting yourself afterwards does not change it. While it stands, the wheel offers **Pick up decoy** instead, which removes it and gives the charge back. A seeker who shoots it wastes the shot (in Sharpshooter it costs a real one), the decoy bursts in confetti, and you are told who fell for it, with a score bonus. Set the number per round, or turn decoys off, in `Config.Decoy`.
 
 **Hunt.** Seekers sweep the arena. A find is decided by the stun shotgun's damage event, so falling, traffic or an unrelated gun never gives a hider away. Once per interval every living hider whistles at the same time, which is the round's answer to sitting in one corner all match.
 
