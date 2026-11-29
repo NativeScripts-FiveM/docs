@@ -217,7 +217,7 @@ On a **standalone server** there is no inventory to remember, so the resource re
 
 All gated behind `Config.Debug`, which ships off.
 
-**`/hhsolo [hider|seeker]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results.
+**`/hhsolo [hider|seeker] [mode]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results. Add a mode id (`shots`, `radar`, `dark`, `infection`) to start the round in that mode, e.g. `/hhsolo seeker shots`.
 
 **`/hhfake results|browser|lobby|close [n]`** — put a screen on the page with invented data, for looking at a layout without a match. The fabrications are deliberately awkward — overflowing names, one-character names, five-digit scores — because three tidy rows prove nothing.
 
