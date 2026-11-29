@@ -46,7 +46,7 @@ Seekers paint in that copy too, on their own body and their own atlas. It is war
 
 | Key | What it does |
 |---|---|
-| `H` | **Paint.** Orbit camera and a free cursor on your own body. Pick a colour, size the brush, draw. **Patterns** — stripes, checker, brick, planks, dots, camo — cover the whole body in one click: the brush colour draws the marks, the previous colour is the ground, and the scale slider sets the size. `/paint <hex>` fills the whole body at once. Hiders paint for as long as they are alive; seekers only during the hide phase. |
+| `H` | **Paint.** Orbit camera and a free cursor on your own body. Pick a colour, size the brush, draw. **Patterns** — stripes, checker, brick, planks, dots, camo — cover the whole body in one click: the brush colour draws the marks, the previous colour is the ground (or, when the two are too close to tell apart, a lighter or darker shade of the brush colour), and the scale slider sets the size. `/paint <hex>` fills the whole body at once. Hiders paint for as long as they are alive; seekers only during the hide phase. |
 | `G` | **Place.** Aim a ghost of your painted body at a surface — scroll spins it, the marker turns green when a body fits and red when it does not, LMB seats you. Backspace abandons the aim. Once seated, fine-tune with WASD or the arrow keys, scroll for up and down, Q/E to turn on the spot. Space breaks free. |
 | `J` (hold) | **Pose wheel.** Hold, move to a slice, release to strike it. The wheel also carries your **decoy** while you have one left. A pose is *carried*: the clip owns your whole body and WASD pushes you along underneath it, so you go looking for a hiding place already wearing the disguise. Release over the centre to drop it. |
 | `U` | **Decoy.** Leave a copy of yourself exactly where you are; press again to pick it back up. Hiders only, one at a time. |
@@ -71,7 +71,7 @@ The host picks one per room.
 |---|---|
 | **Basic** | A found hider is **out**, and drops into a chase camera on the seekers (A/D cycles). The squad stays the size the host set, so the hunt is as hard for the last hider as it was for the first. |
 | **Infection** | A found hider **switches sides** and joins the hunt. The squad grows all round, so the game accelerates and ends itself. |
-| **Sharpshooter** | Every seeker has a fixed number of shots for the whole hunt (6 by default), shown next to the clock. A miss costs one. When **every** seeker is out of shots, the hiders win. |
+| **Sharpshooter** | Every seeker has a fixed number of shots for the whole hunt (6 by default), shown next to the clock and on the action bar. A miss costs one. When **every** seeker is out of shots, the hiders win. |
 | **Radar** | Every 30 seconds the seekers see a red circle on the map and on the ground for 5 seconds. One hider is somewhere inside it — never at its centre — and that hider is told they were pinged. |
 | **Lights Out** | The round is played at 1 AM in fog. Seekers carry a torch on their gun that lights where they aim, and everyone in the round sees every beam; hiders have only the dark and their paint. The night and fog are client-side and only for the players in the round; common weather sync scripts (qb-weathersync, cd_easytime, vSync, Renewed-Weathersync) are paused for them during the round and resume afterwards. |
 
@@ -248,7 +248,7 @@ On a **standalone server** there is no inventory to remember, so the resource re
 
 All gated behind `Config.Debug`, which ships off.
 
-**`/hhsolo [hider|seeker] [mode]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results. Add a mode id (`shots`, `radar`, `dark`, `infection`) to start the round in that mode, e.g. `/hhsolo seeker shots`.
+**`/hhsolo [hider|seeker] [mode]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results. Add a mode id (`shots`, `radar`, `dark`, `infection`) to start the round in that mode, e.g. `/hhsolo seeker shots`. With a mode the hide phase keeps its normal length; without one a solo seeker gets 10 minutes of it to test painting. In a solo Radar round the pulse reaches you whatever your side — a solo seeker is pinged on a stand-in hider 25 m away.
 
 **`/hhfake results|browser|lobby|close [n]`** — put a screen on the page with invented data, for looking at a layout without a match. The fabrications are deliberately awkward — overflowing names, one-character names, five-digit scores — because three tidy rows prove nothing.
 
