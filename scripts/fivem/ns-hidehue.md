@@ -73,7 +73,7 @@ The host picks one per room.
 | **Infection** | A found hider **switches sides** and joins the hunt. The squad grows all round, so the game accelerates and ends itself. |
 | **Sharpshooter** | Every seeker has a fixed number of shots for the whole hunt (6 by default), shown next to the clock. A miss costs one. When **every** seeker is out of shots, the hiders win. |
 | **Radar** | Every 30 seconds the seekers see a red circle on the map and on the ground for 5 seconds. One hider is somewhere inside it — never at its centre — and that hider is told they were pinged. |
-| **Lights Out** | The round is played at 1 AM in fog. Seekers carry a torch along their view; hiders have only the dark and their paint. |
+| **Lights Out** | The round is played at 1 AM in fog. Seekers carry a torch on their gun that lights where they aim; hiders have only the dark and their paint. The night and fog are client-side and only for the players in the round; common weather sync scripts (qb-weathersync, cd_easytime, vSync, Renewed-Weathersync) are paused for them during the round and resume afterwards. |
 
 Except where a mode says otherwise, a found hider is out (as in Basic), and the round ends when the hiders run out or the clock does. Seekers cannot hurt each other, and a player who is already out is taken off the map entirely — nobody can shoot a spectator.
 
