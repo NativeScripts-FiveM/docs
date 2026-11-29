@@ -14,7 +14,7 @@ Cross-framework — **ESX · QBCore · Qbox · vRP 1.x · standalone**. The fram
 2. Add `ensure ns-hidehue` to `server.cfg`.
 3. If you run an inventory, register the seeker's weapon as an item — see **Seeker weapon** below. Three lines, and the one setup step this resource has.
 
-**Updating from ns-chameleon?** This is the same script under its new name. Remove the old `ns-chameleon` folder, drop in `ns-hidehue`, and change `ensure ns-chameleon` to `ensure ns-hidehue`. Your `config.lua` carries over as it is.
+**Updating from ns-chameleon?** This is the same script under its new name. Remove the old `ns-chameleon` folder, drop in `ns-hidehue`, and change `ensure ns-chameleon` to `ensure ns-hidehue`. Your `config.lua` carries over as it is. Every command now starts with `hidehue` instead of `cham` (`/cham` is now `/hidehue`, `/chamleave` is `/hidehueleave`), and the key bindings were renamed with them, so players who rebound a key get the config default back once.
 
 **No hard dependencies.** It declares none, so it cannot refuse to start because something is missing. `ox_lib` is used for nicer notifications if you happen to have it.
 
@@ -24,7 +24,7 @@ Docs: <https://nativescripts.com/docs>
 
 ## How a round plays
 
-**Lobby.** `/hidehue` (or the older `/cham`) opens the room browser — join one or open your own. The host sets the arena, hide time, hunt time, rounds and how many seekers; everyone in the room watches those rows update live. You pick your side by taking an empty seat. Several rooms can play at once, and a room survives its match for the rematch.
+**Lobby.** `/hidehue` opens the room browser — join one or open your own. The host sets the arena, hide time, hunt time, rounds and how many seekers; everyone in the room watches those rows update live. You pick your side by taking an empty seat. Several rooms can play at once, and a room survives its match for the rematch.
 
 A room opens with 8 hider seats and 2 seekers, and the host can take it to **16 hiders and 6 seekers** — 22 players in one arena. Seats appear as they are added and the hider list starts scrolling once it is as tall as the settings beside it, so a full room reads as easily as an empty one.
 
@@ -52,7 +52,7 @@ Seekers paint in that copy too, on their own body and their own atlas. It is war
 | `F` | **Look around** without moving. Your body stays exactly where you seated it — and stays shootable — while the camera roams up to 25 m. Hiders only. |
 | `Y` | **Names.** Squad nametags so seekers can split the map up. Seekers only; hiders never get tags. |
 | `N` | **Whistle.** Every seeker in range hears it in 3D from where you stand, and you wave as you do it. The one control that deliberately gives you away — bait someone into the wrong room, or gamble. |
-| `/hidehueleave` | Leave the room or the round you are in. `/chamleave` works too. |
+| `/hidehueleave` | Leave the room or the round you are in. |
 
 All of these are rebindable in **FiveM → Settings → Key Bindings**, and the on-screen key rail shows the key the player actually bound.
 
@@ -216,14 +216,14 @@ On a **standalone server** there is no inventory to remember, so the resource re
 
 All gated behind `Config.Debug`, which ships off.
 
-**`/chamsolo [hider|seeker]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results.
+**`/hidehuesolo [hider|seeker]`** — start a round on your own, skipping the two-player minimum, to walk the whole loop: paint, place, pose, freecam, HUD and results.
 
-**`/chamfake results|browser|lobby|close [n]`** — put a screen on the page with invented data, for looking at a layout without a match. The fabrications are deliberately awkward — overflowing names, one-character names, five-digit scores — because three tidy rows prove nothing.
+**`/hidehuefake results|browser|lobby|close [n]`** — put a screen on the page with invented data, for looking at a layout without a match. The fabrications are deliberately awkward — overflowing names, one-character names, five-digit scores — because three tidy rows prove nothing.
 
-**`/chamalign`** — from inside the painter, asks whether the statue the painter is showing matches the pose the body is actually in, and draws both origins so a wrong one reads as displaced or turned at a glance.
+**`/hidehuealign`** — from inside the painter, asks whether the statue the painter is showing matches the pose the body is actually in, and draws both origins so a wrong one reads as displaced or turned at a glance.
 
-**`/chamwhistle [metres] [bearing]`** — play a whistle from a given direction, to hear the spatial audio without a second player.
+**`/hidehuewhistle [metres] [bearing]`** — play a whistle from a given direction, to hear the spatial audio without a second player.
 
-**`/chamremote [seconds]`** — run it on the screen that is *watching* somebody. It picks the nearest other player and measures their body from your machine: which of our clips they are wearing, whether they are pinned in place, which way their skeleton faces against their entity, and how far each bone drifts over the window. A hider on a wall should read zero everywhere. It exists because a body can only look wrong from a camera its owner is not sitting behind.
+**`/hidehueremote [seconds]`** — run it on the screen that is *watching* somebody. It picks the nearest other player and measures their body from your machine: which of our clips they are wearing, whether they are pinned in place, which way their skeleton faces against their entity, and how far each bone drifts over the window. A hider on a wall should read zero everywhere. It exists because a body can only look wrong from a camera its owner is not sitting behind.
 
-**`/chamwho`** — name every ped and object within three metres, with model, visibility and alpha. The answer to "there is something else standing where I am standing", which is what a stray statue or an unhidden body looks like from the outside.
+**`/hidehuewho`** — name every ped and object within three metres, with model, visibility and alpha. The answer to "there is something else standing where I am standing", which is what a stray statue or an unhidden body looks like from the outside.
