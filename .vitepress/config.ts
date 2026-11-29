@@ -88,7 +88,7 @@ export default defineConfig({
       },
       // No "FiveM Resources" group header — scripts listed flat below Core.
       { text: '🛡️ ns-admin', link: '/scripts/fivem/ns-admin' },
-      { text: '🦎 ns-chameleon', link: '/scripts/fivem/ns-chameleon' },
+      { text: '🎨 Hide & Hue', link: '/scripts/fivem/ns-hidehue' },
       { text: '🎯 ns-pvphud', link: '/scripts/fivem/ns-pvphud' },
       { text: '💬 ns-pvpchat', link: '/scripts/fivem/ns-pvpchat' },
       { text: '🏆 ns-leaderboard', link: '/scripts/fivem/ns-leaderboard' },
