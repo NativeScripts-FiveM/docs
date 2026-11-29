@@ -24,7 +24,7 @@ Docs: <https://nativescripts.com/docs>
 
 ## How a round plays
 
-**Lobby.** `/cham` opens the room browser — join one or open your own. The host sets the arena, hide time, hunt time, rounds and how many seekers; everyone in the room watches those rows update live. You pick your side by taking an empty seat. Several rooms can play at once, and a room survives its match for the rematch.
+**Lobby.** `/hidehue` (or the older `/cham`) opens the room browser — join one or open your own. The host sets the arena, hide time, hunt time, rounds and how many seekers; everyone in the room watches those rows update live. You pick your side by taking an empty seat. Several rooms can play at once, and a room survives its match for the rematch.
 
 A room opens with 8 hider seats and 2 seekers, and the host can take it to **16 hiders and 6 seekers** — 22 players in one arena. Seats appear as they are added and the hider list starts scrolling once it is as tall as the settings beside it, so a full room reads as easily as an empty one.
 
@@ -33,6 +33,8 @@ A clown NPC in Legion Square opens the same panel, for players who never read co
 **Hide.** Hiders paint, pose and place themselves. Seekers spend this phase in a private copy of the arena — same map, nobody in it — so they can learn the ground and get their weapon in hand without watching anyone choose a hiding place. When the hunt starts they are dropped on the seeker spawn.
 
 Seekers paint in that copy too, on their own body and their own atlas. It is warpaint rather than camouflage — nothing about a seeker is meant to be hidden — and it is the reason the hide phase is not dead time for them. The paint stays on for the hunt; the brush does not.
+
+**Decoys.** Each hider gets one decoy per round. Pick it from the pose wheel and a copy of your body — same paint, same pose — stays where you stand while you walk away. A seeker who shoots it wastes the shot (in Sharpshooter it costs a real one), the decoy bursts in confetti, and you are told who fell for it, with a score bonus. Set the number per round, or turn decoys off, in `Config.Decoy`.
 
 **Hunt.** Seekers sweep the arena. A find is decided by the stun shotgun's damage event, so falling, traffic or an unrelated gun never gives a hider away. Once per interval every living hider whistles at the same time, which is the round's answer to sitting in one corner all match.
 
@@ -44,13 +46,13 @@ Seekers paint in that copy too, on their own body and their own atlas. It is war
 
 | Key | What it does |
 |---|---|
-| `H` | **Paint.** Orbit camera and a free cursor on your own body. Pick a colour, size the brush, draw. `/paint <hex>` fills the whole body at once. Hiders paint for as long as they are alive; seekers only during the hide phase. |
+| `H` | **Paint.** Orbit camera and a free cursor on your own body. Pick a colour, size the brush, draw. **Patterns** — stripes, checker, brick, planks, dots, camo — cover the whole body in one click: the brush colour draws the marks, the previous colour is the ground, and the scale slider sets the size. `/paint <hex>` fills the whole body at once. Hiders paint for as long as they are alive; seekers only during the hide phase. |
 | `G` | **Place.** Aim a ghost of your painted body at a surface — scroll spins it, the marker turns green when a body fits and red when it does not, LMB seats you. Backspace abandons the aim. Once seated, fine-tune with WASD or the arrow keys, scroll for up and down, Q/E to turn on the spot. Space breaks free. |
-| `J` (hold) | **Pose wheel.** Hold, move to a slice, release to strike it. A pose is *carried*: the clip owns your whole body and WASD pushes you along underneath it, so you go looking for a hiding place already wearing the disguise. Release over the centre to drop it. |
+| `J` (hold) | **Pose wheel.** Hold, move to a slice, release to strike it. The wheel also carries your **decoy** while you have one left. A pose is *carried*: the clip owns your whole body and WASD pushes you along underneath it, so you go looking for a hiding place already wearing the disguise. Release over the centre to drop it. |
 | `F` | **Look around** without moving. Your body stays exactly where you seated it — and stays shootable — while the camera roams up to 25 m. Hiders only. |
 | `Y` | **Names.** Squad nametags so seekers can split the map up. Seekers only; hiders never get tags. |
 | `N` | **Whistle.** Every seeker in range hears it in 3D from where you stand, and you wave as you do it. The one control that deliberately gives you away — bait someone into the wrong room, or gamble. |
-| `/chamleave` | Leave the room or the round you are in. |
+| `/hidehueleave` | Leave the room or the round you are in. `/chamleave` works too. |
 
 All of these are rebindable in **FiveM → Settings → Key Bindings**, and the on-screen key rail shows the key the player actually bound.
 
@@ -92,7 +94,9 @@ The one value that can genuinely differ per server is the routing bucket, and th
 
 Six ship, all walked in game: Legion Square, Pier Funfair, Tin Town, Plane Graveyard, The Ranch and Studio Backlot.
 
-Adding your own is one entry in `Config.Maps` — fly to the spot, note the coordinates, and pick a radius. That radius is the single most important number on the entry: it is the visible dome, the walk limit *and* the limit on where a body may be placed, all at once. Walk the edge once before settling on it.
+**The arena editor (admins): `/hidehue arena`.** The camera lifts high above the map. Drag to pan, scroll to zoom, then click to drop the area centre, the hider spawn and the seeker spawn, and set the radius, height and facing in the panel. Save, and every room can pick the arena straight away — no restart, no config edit. Config arenas can be edited the same way, and **Reset** puts one back to its `config.lua` values. Saved arenas live in `data/arenas.json`; back that file up with your server.
+
+Adding one by hand still works: one entry in `Config.Maps` — fly to the spot, note the coordinates, and pick a radius. That radius is the single most important number on the entry: it is the visible dome, the walk limit *and* the limit on where a body may be placed, all at once. Walk the edge once before settling on it.
 
 `image` is optional. Drop a screenshot in `nui/maps/` and name it on the entry — name and extension have to match exactly. Any arena without one falls back to a drawn plate, so screenshots can be added an arena at a time.
 
