@@ -73,7 +73,7 @@ The host picks one per room.
 | **Infection** | A found hider **switches sides** and joins the hunt. The squad grows all round, so the game accelerates and ends itself. |
 | **Sharpshooter** | Every seeker has a fixed number of shots for the whole hunt (6 by default), shown next to the clock. A miss costs one. When **every** seeker is out of shots, the hiders win. |
 | **Radar** | Every 30 seconds the seekers see a red circle on the map and on the ground for 5 seconds. One hider is somewhere inside it — never at its centre — and that hider is told they were pinged. |
-| **Lights Out** | The round is played at 1 AM in fog. Seekers carry a torch on their gun that lights where they aim; hiders have only the dark and their paint. The night and fog are client-side and only for the players in the round; common weather sync scripts (qb-weathersync, cd_easytime, vSync, Renewed-Weathersync) are paused for them during the round and resume afterwards. |
+| **Lights Out** | The round is played at 1 AM in fog. Seekers carry a torch on their gun that lights where they aim, and everyone in the round sees every beam; hiders have only the dark and their paint. The night and fog are client-side and only for the players in the round; common weather sync scripts (qb-weathersync, cd_easytime, vSync, Renewed-Weathersync) are paused for them during the round and resume afterwards. |
 
 Except where a mode says otherwise, a found hider is out (as in Basic), and the round ends when the hiders run out or the clock does. Seekers cannot hurt each other, and a player who is already out is taken off the map entirely — nobody can shoot a spectator.
 
@@ -176,6 +176,37 @@ The **lowercase** key here against ox's uppercase one is the qb convention, not 
 ```
 
 **Standalone servers** have nothing to register. The resource detects that and arms the ped directly.
+
+### ns-inventory
+
+Nothing to register as an item. While a player hunts, the resource gives them an `allowWeapon` allowance in ns-inventory, so the seeker gun stays in their hand and is not stripped as a weapon the inventory did not equip. The allowance ends with the round, and it is given back on its own if ns-inventory restarts mid-round.
+
+ns-inventory only allows weapons it knows, and the seeker gun is an addon weapon. If the console prints `ns-inventory refused the seeker gun`, do one of these in `ns-inventory/config.lua`:
+
+```lua
+Config.Weapons = {
+    -- …
+    Allowed = { 'WEAPON_UNARMED', 'GADGET_PARACHUTE', 'WEAPON_NS_SHOTGUN' },
+}
+```
+
+or register `weapon_ns_shotgun` as a weapon item (see the qb-core lines above) and set `Config.Weapons.GameWeaponsOnly = false`.
+
+### Other inventories and anticheats
+
+If your inventory or anticheat removes weapons it did not hand out, and registering the item above is not an option, whitelist the seeker gun from these server-side hooks:
+
+```lua
+-- fired when a player becomes a seeker and gets the gun, and when they lose it
+AddEventHandler('ns-hidehue:seekerArmed', function(src, weaponName) --[[ allow weaponName for src ]] end)
+AddEventHandler('ns-hidehue:seekerDisarmed', function(src) --[[ remove the allowance ]] end)
+
+-- or ask at the moment you check
+exports['ns-hidehue']:isInMatch(src)   -- true while the player is in a round
+exports['ns-hidehue']:isSeeker(src)    -- true while they hunt with the seeker gun
+```
+
+Both events are server-local (`TriggerEvent`), so a client cannot fake them.
 
 ### If you skip it
 
