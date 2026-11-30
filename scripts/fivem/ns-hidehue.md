@@ -14,8 +14,6 @@ Cross-framework — **ESX · QBCore · Qbox · vRP 1.x · standalone**. The fram
 2. Add `ensure ns-hidehue` to `server.cfg`.
 3. If you run an inventory, register the seeker's weapon as an item — see **Seeker weapon** below. Three lines, and the one setup step this resource has.
 
-**Updating from ns-chameleon?** This is the same script under its new name. Remove the old `ns-chameleon` folder, drop in `ns-hidehue`, and change `ensure ns-chameleon` to `ensure ns-hidehue`. Your `config.lua` carries over as it is. Every command now starts with `hh` instead of `cham` (`/cham` is now `/hh`, `/chamleave` is `/hhleave`), and the key bindings were renamed with them, so players who rebound a key get the config default back once.
-
 **No hard dependencies.** It declares none, so it cannot refuse to start because something is missing. `ox_lib` is used for nicer notifications if you happen to have it.
 
 Docs: <https://nativescripts.com/docs>
