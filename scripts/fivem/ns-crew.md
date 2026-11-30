@@ -29,6 +29,8 @@ Cross-framework: **ESX / QBCore / Qbox**. The framework is detected at runtime (
   - **Capture the flag** — bring the enemy flag to your base. A dropped flag returns home when its owners touch it, or after 15 s.
   - **Hold the zone** — hold a zone alone for a total of 30 s. A map can have up to four zones, and each zone a crew holds alone adds to its timer. Both crews inside a zone pauses that zone. Dead players respawn at their team spawn after 3 s, so the round ends only when a crew takes the zone (safety limit: 15 minutes, the crew that held longer wins).
 - Before each round players pick one primary, one pistol and their attachments. Every weapon comes with maximum ammo, and a slot left alone gets a random allowed weapon.
+- **Own weapons** (optional, `Config.CvC.ownWeapons`): the declaring crew can make everyone fight with the weapons and ammo they carry instead. No pick screen, the inventory stays usable, weapon bans still apply.
+- **Vehicles** (optional): on a map with vehicle points, the declaring crew can turn on vehicles and pick the model from a list. Each side gets the same cars at its spawn every round, with the upgrades set in the config at max level; they are removed after the round.
 - Dead players spectate their alive teammates until the round ends (**LMB / RMB** to switch).
 - Forfeit rules for players who leave mid-war (`Config.CvC.punishFirstRoundQuit`).
 - The final score and the winner are posted in chat to the whole server.
@@ -69,7 +71,7 @@ Cross-framework: **ESX / QBCore / Qbox**. The framework is detected at runtime (
 2. Click the ground to place **Team A spawn**, then **Team B spawn**.
 3. Type a name and press **Save map**. The map is playable at once, with no restart.
 
-For Hold the zone, set **Zone 1**, then **Zone 2** to **Zone 4** appear one by one. Two spawns are all a map needs: the teams face each other, the center goes to the middle of the spawns, the lobby to the center, and the play area grows to fit every point. To change a point, click its row on the panel and click the ground. Flags and the zone show up when their mode is on.
+For vehicles, set **Team A vehicles** and **Team B vehicles** (both or neither); the cars face the center. For Hold the zone, set **Zone 1**, then **Zone 2** to **Zone 4** appear one by one. Two spawns are all a map needs: the teams face each other, the center goes to the middle of the spawns, the lobby to the center, and the play area grows to fit every point. To change a point, click its row on the panel and click the ground. Flags and the zone show up when their mode is on.
 
 - A click lands on the top surface, so a point under a roof must be added in `Config.CvC.maps`.
 - Maps are stored in `cvc_maps.json` in the resource and override `Config.CvC.maps` entries with the same key. **Reset** on an edited map brings the config version back.
@@ -77,7 +79,7 @@ For Hold the zone, set **Zone 1**, then **Zone 2** to **Zone 4** appear one by o
 
 ### In the config
 
-Maps live in `Config.CvC.maps`; the comments there list every key. Each map needs `lobbycoords`, `mapcenter`, `radius` and `spawnPoints` (`attacker`, `defender`; `vec4` sets the heading). Optional keys: `flags` (CTF bases), `zone` / `zones`, `modes` (offer the map in these modes only).
+Maps live in `Config.CvC.maps`; the comments there list every key. Each map needs `lobbycoords`, `mapcenter`, `radius` and `spawnPoints` (`attacker`, `defender`; `vec4` sets the heading). Optional keys: `flags` (CTF bases), `zone` / `zones`, `vehicles` (`attacker`, `defender` as `vec4`), `modes` (offer the map in these modes only).
 
 Players who leave the radius are put back where they left it, so every point the round uses must sit inside it. Without `flags` the spawn points are the CTF bases; without `zone` the map centre is used. For more than one zone, replace `zone` with `zones = { { center = vec3(...), radius = 8.0 }, ... }`.
 
@@ -102,6 +104,8 @@ Everything is in `config.lua`:
 | `Config.CvC.zone` | `holdTime` to win a round, `respawnTime` after a death, `roundTime` safety limit |
 | `Config.CvC.defaultPlayers` | Players per side preselected on the war setup screen (1 = 1v1) |
 | `Config.CvC.pickTime` | Seconds players stand frozen at spawn picking one primary (classes that are not banned) and one pistol; the pick carries over, a slot left alone gets a random allowed weapon each round. `0` gives `defaultLoadout` instead |
+| `Config.CvC.ownWeapons` | `enabled = true` offers **Own weapons** on the war invite. `keepOnDeath = true` (default): a death in the war loses nothing and drops no loot. `false`: the inventory's normal death rules apply |
+| `Config.CvC.vehicles` | Vehicles on maps with vehicle points: `enabled`, `perSide` (1–8), `models` (the list the declaring crew picks from: `model`, `label`, `type` = `CreateVehicleServerSetter` type) and `upgrades` (`engine`, `brakes`, `transmission`, `suspension`, `armor`, `turbo`: `true` = max level, `false` = stock; put on as the vehicle spawns) |
 | `Config.CvC.sounds` | Game sounds for a received crew or war invite and an accepted war invite (`false` = silent) |
 | `Config.CvC.pistols` | Pistols on the pick screen (a class the war setup can ban like any other). Every picked weapon gets the game's maximum ammo. Players also pick attachments there; each weapon keeps its attachments for the next time (saved on the client) |
 | `Config.CvC.blockInventory` | No inventory and no death drop while in a war: ns-inventory through its game-mode exports, ox_inventory / qb-inventory through the `invBusy` / `inv_busy` statebags. Other inventories hook the war events (see [Integration](#integration-inventory-and-loot)) |
@@ -154,8 +158,10 @@ For any other inventory, lootbag or death-drop script, ns-crew fires these event
 ```lua
 -- server: player entered (true) or left (false) a war.
 -- false comes ~12 s after the war ends, after the last revive.
-AddEventHandler('ns-crew:server:warState', function(src, inWar)
+-- info is nil, or { ownWeapons = true, keepOnDeath = bool } in an own-weapons war.
+AddEventHandler('ns-crew:server:warState', function(src, inWar, info)
     -- e.g. block the inventory, keep items on death, no lootbag
+    -- own weapons: keep the inventory open; keepOnDeath false = normal death rules
 end)
 
 -- server: the weapons ns-crew gave this round (nil = none any more).
@@ -163,8 +169,10 @@ end)
 AddEventHandler('ns-crew:server:warWeapons', function(src, primary, sidearm) end)
 
 -- client: same war state on the player's own client
-AddEventHandler('ns-crew:client:warState', function(inWar) end)
+AddEventHandler('ns-crew:client:warState', function(inWar, info) end)
 ```
+
+In an own-weapons war ns-inventory is not blocked, and `setKeepOnDeath` follows `Config.CvC.ownWeapons.keepOnDeath`. `LocalPlayer.state.nsCrewWar` stays on in every war, so a lootbag script that only checks it drops nothing; use the `info` argument to follow `keepOnDeath`.
 
 You can also poll: `exports['ns-crew']:IsInWar(source)` (server) or `LocalPlayer.state.nsCrewWar` (client).
 
@@ -188,6 +196,33 @@ Inside a loop, use `goto continue` or an `if` block in place of `return`, so the
 - Add the same skip to teleport, revive and health checks: a war teleports and revives players every round.
 - Check weapon blacklists too. `Config.BlacklistedWeapons` in `qb-smallresources` lists `WEAPON_RAILGUN` by default, which is in the `heavy` class. Remove it there, or remove it from `Config.CvC.weaponCategories`.
 - For a closed anticheat, ask its author for an exception and give them the checks above.
+
+**War vehicles.** The server creates them (`CreateVehicleServerSetter`) inside the war's routing bucket, so an anticheat that only cancels client-created entities (`entityCreating`) leaves them alone. Three checks can still remove or flag them:
+
+- A vehicle model whitelist or blacklist: allow every model in `Config.CvC.vehicles.models`.
+- Vehicle mod or handling detection: the upgrades are put on by a war player's client as the vehicle spawns.
+- An entity spawn rate limit: each round start creates up to `perSide × 2` vehicles at once (4 by default).
+
+Every war vehicle carries the state bag `nsCrewWarVeh`, so the anticheat can skip it:
+
+```lua
+-- server side, e.g. in an entityCreated or vehicle check
+if Entity(vehicle).state.nsCrewWarVeh then return end
+```
+
+### Death, ambulance jobs and items
+
+A player who dies in a round is revived at once and sent to the lobby to spectate; the next round and the end of the war revive them again. ns-crew clears the ambulance job's own death state too (`Config.AmbulanceCompat`: qb-ambulancejob, qbx_medical, esx_ambulancejob, wasabi_ambulance, ars_ambulancejob). So the job's bleed-out timer never ends during a war, the player cannot respawn at the hospital, and the job's hospital rules (`Config.WipeInventoryOnRespawn` in qb-ambulancejob, the respawn bill) never run.
+
+What a death costs in a war depends on the war type:
+
+| War | Inventory items | Weapons |
+|---|---|---|
+| Pick screen | Kept: the inventory is blocked and set to keep items on death | War weapons only; the player's own weapons come back when the war ends |
+| Own weapons, `keepOnDeath = true` | Kept, no loot drops | Kept; used ammo stays used |
+| Own weapons, `keepOnDeath = false` | The inventory's own death rules. ns-inventory drops its lootbag; qb-inventory and ox_inventory lose nothing on death by themselves | Same as items |
+
+An ambulance job that is not in `Config.AmbulanceCompat` can still show its death screen after a revive. Add it there with its revive event and death state bags.
 
 ## Security notes
 
