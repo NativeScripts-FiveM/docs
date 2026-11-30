@@ -224,7 +224,7 @@ setr ns_framework_resource "vrpex"
    ```
 
 4. **MySQL mode (default)** — tables auto-create on first boot, or import
-   [`sql/install.sql`](sql/install.sql) for an explicit/production install.
+   `sql/install.sql` for an explicit/production install.
 
 5. (Optional) populate `Config.AllowedImageDomains` to allow image URLs, and/or
    configure `Config.Upload` to allow local image upload.
@@ -268,7 +268,7 @@ alignment is always correct.
 
 ## Configuration
 
-All settings live in [`config.lua`](config.lua). Key blocks:
+All settings live in `config.lua`. Key blocks:
 
 - **Storage** — `UseMySQL`, `AutoSaveInterval`.
 - **Streaming + limits** — distances, ticks, per-player caps.
