@@ -104,6 +104,7 @@ export default defineConfig({
       { text: '🎄 ns-christmas', link: '/scripts/fivem/ns-christmas' },
       { text: '🎬 ns-loadingscreen-v2', link: '/scripts/fivem/ns-loadingscreen-v2' },
       { text: '🚚 ns-truckerjob', link: '/scripts/fivem/ns-truckerjob' },
+      { text: '🚌 ns-busjob', link: '/scripts/fivem/ns-busjob' },
     ],
 
     socialLinks: [
