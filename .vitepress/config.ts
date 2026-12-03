@@ -105,6 +105,7 @@ export default defineConfig({
       { text: '🎬 ns-loadingscreen-v2', link: '/scripts/fivem/ns-loadingscreen-v2' },
       { text: '🚚 ns-truckerjob', link: '/scripts/fivem/ns-truckerjob' },
       { text: '🚌 ns-busjob', link: '/scripts/fivem/ns-busjob' },
+      { text: '🛡️ ns-safezone', link: '/scripts/fivem/ns-safezone' },
     ],
 
     socialLinks: [
