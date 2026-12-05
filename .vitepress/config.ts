@@ -107,6 +107,7 @@ export default defineConfig({
       { text: '🚌 ns-busjob', link: '/scripts/fivem/ns-busjob' },
       { text: '🛡️ ns-safezone', link: '/scripts/fivem/ns-safezone' },
       { text: '📰 ns-weazelnews', link: '/scripts/fivem/ns-weazelnews' },
+      { text: '👥 ns-squad', link: '/scripts/fivem/ns-squad' },
     ],
 
     socialLinks: [
