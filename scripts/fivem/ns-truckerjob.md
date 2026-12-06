@@ -33,6 +33,8 @@ An advanced trucker job for FiveM (ESX, QBCore, Qbox).
 
 ## Install
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Copy `ns-truckerjob` into your `resources` folder.
 2. Add to `server.cfg`, in this order:
 

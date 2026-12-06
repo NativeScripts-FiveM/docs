@@ -40,6 +40,8 @@ Cross-framework: **ESX / QBCore / Qbox / ND_Core / ox_core / vRP / standalone**.
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-busjob` into your server `resources` folder.
 2. Add `ensure ns-busjob` to `server.cfg` (after your framework and SQL resource).
 3. Make sure the job in `Config.Access.Job` exists in your framework (QBCore / Qbox ship `bus`), or set `RequireJob = false`.

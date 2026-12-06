@@ -20,6 +20,8 @@ with the resource, nothing loads from a CDN.
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Put the `ns-loadingscreen-v2` folder in your server `resources`.
 2. Add it to `server.cfg`:
    ```cfg

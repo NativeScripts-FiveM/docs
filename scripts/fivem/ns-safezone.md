@@ -36,6 +36,8 @@ Cross-framework: **ESX / QBCore / Qbox / ND_Core / ox_core / vRP / standalone** 
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-safezone` into your server `resources` folder.
 2. Add `ensure ns-safezone` to `server.cfg`.
 3. Give admins access to the editor:

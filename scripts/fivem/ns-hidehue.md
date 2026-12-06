@@ -10,6 +10,8 @@ Cross-framework — **ESX · QBCore · Qbox · vRP 1.x · standalone**. The fram
 
 ## Install
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-hidehue` into your `resources` folder.
 2. Add `ensure ns-hidehue` to `server.cfg`.
 3. If you run an inventory, register the seeker's weapon as an item — see **Seeker weapon** below. Three lines, and the one setup step this resource has.

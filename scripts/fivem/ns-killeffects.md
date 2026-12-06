@@ -77,6 +77,8 @@ Trade-offs of baking: props that face the camera are baked facing the killer (ot
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-killeffects` into your server `resources` folder.
 2. Add `ensure ns-killeffects` to `server.cfg`.
 

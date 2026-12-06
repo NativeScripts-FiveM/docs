@@ -60,6 +60,8 @@ reconnect. A keybind is optional — set `Config.SettingsKey`.
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-pvphud` into your `resources` folder.
 2. Add `ensure ns-pvphud` to your `server.cfg`.
 3. (Optional) Tune `config.lua` — starting theme, accent color, kill-streak

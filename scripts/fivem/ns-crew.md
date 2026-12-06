@@ -46,6 +46,8 @@ Cross-framework: **ESX / QBCore / Qbox**. The framework is detected at runtime (
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Put the folder in `resources/` as **`ns-crew`**. The NUI calls `https://ns-crew/...`, so the folder name must not change.
 2. Run `crew.sql` on your database. It creates three tables: `ns_crew` (crews, with their roles and join requests), `ns_crew_log` (activity feed, announcements) and `ns_crew_wars` (war results). Updating from an older version? Nothing to run: on start the resource moves the data of the old tables into these three and keeps the old tables as `<name>_old`.
 3. Add to `server.cfg`, after `oxmysql` and your framework:

@@ -70,6 +70,8 @@ Another inventory? Add its picture folder to `shared/inventories.lua` and its it
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Put `ns-dailyrewards` in your `resources` folder.
 2. Add `ensure ns-dailyrewards` to `server.cfg`, **after** your framework, inventory and SQL resource (and after ox_target / qb-target, for the NPC).
 3. Give your admins the permission in `server.cfg`:

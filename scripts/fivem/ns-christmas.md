@@ -28,6 +28,8 @@ Decorate any part of the map with Christmas props and adjustable lights, without
 
 ## Install
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Put `ns-christmas` in your resources folder.
 2. Add `ensure ns-christmas` to your server config, after your database and framework.
 3. Add `add_ace group.admin ns-christmas.admin allow`, or rely on `Config.AdminGroup`.

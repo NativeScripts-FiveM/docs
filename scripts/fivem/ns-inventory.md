@@ -66,6 +66,8 @@ No build step and no CDN: the interface is already built and its fonts are inclu
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. On QBCore only: stop and remove **qb-inventory** and **qb-weapons** (delete or comment out their `ensure` lines).
 2. Put the `ns-inventory` folder in your `resources`.
 3. In `server.cfg`, after oxmysql or mysql-async (and after qb-core on QBCore):
@@ -361,6 +363,9 @@ exports['ns-inventory']:getProtectedItems(source)   -- Protected
 exports['ns-inventory']:getAllItems(source)         -- both
 --   → { { name, label, count, metadata, weight, container } } or nil while the player loads
 exports['ns-inventory']:takeInventory(source)       -- empties the main inventory, returns the items
+
+-- Item definitions (no player needed)
+exports['ns-inventory']:getItemDef('bandage')  -- → { name, label, weight, ... } (a copy) or nil
 
 -- Items by container: 'inventory' or 'protected' ('all' = both where it is allowed)
 exports['ns-inventory']:hasItem(source, 'all', 'bandage', 3)             -- → has, amount

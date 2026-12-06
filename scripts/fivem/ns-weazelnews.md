@@ -28,6 +28,8 @@ Cross-framework: **ESX / QBCore / Qbox / ND_Core / ox_core / vRP / standalone** 
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-weazelnews` into your server `resources` folder.
 2. Add `ensure ns-weazelnews` to `server.cfg` (after your framework, SQL resource and screenshot-basic).
 3. Make sure the job in `Config.Access.Job` exists (QBCore ships `reporter`; on ESX create it or change the name). Set `RequireJob = false` to open the job to everyone.

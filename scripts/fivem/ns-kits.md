@@ -57,10 +57,16 @@ No build step. No CDN. The menu is plain HTML/CSS/JS and renders on offline serv
 
 ## Installation
 
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
+
 1. Drop `ns-kits` into your server `resources` folder.
 2. Add `ensure ns-kits` to `server.cfg`, after your framework and inventory.
-3. **Verify the item keys** — see below. This is the step people skip.
-4. *(optional)* Set up Discord role gating — see below.
+3. Give your admins the permission (see [Admin commands](#admin-commands)):
+   ```cfg
+   add_ace group.admin ns-kits.admin allow
+   ```
+4. **Verify the item keys** — see below. This is the step people skip.
+5. *(optional)* Set up Discord role gating — see below.
 
 The `ns_kits_claims` table is created automatically on first start.
 
@@ -253,10 +259,18 @@ are a feed you skim, errors are something you want to actually notice.
 | `/kitlogtest` | Posts a test embed to every configured Discord log webhook |
 
 All are gated on ACE. `ConfigServer.AdminAces` in `server/sv_config.lua` lists
-which ones count (`admin` and `ns-kits.admin` by default), and both `<ace>` and
-`group.<ace>` are accepted — being a **member** of `group.admin` is enough, which
-a plain `IsPlayerAceAllowed(src, 'admin')` would miss. `/resetkit` also works from
-the server console, where the player id is required.
+which ones count (`admin` and `ns-kits.admin` by default). Being a **member** of
+`group.admin` is **not** enough on its own — group membership is not an ACE — so
+grant the ACE to the group in `server.cfg`:
+
+```cfg
+add_ace group.admin ns-kits.admin allow
+```
+
+or to a single player with `add_ace identifier.license:xxxxxxxx ns-kits.admin allow`.
+On ESX and vRP the player's `admin` / `superadmin` group also counts. When someone is
+refused, the server console prints the exact line that would allow them. `/resetkit`
+also works from the server console, where the player id is required.
 
 The target must be online, and every reset is printed to the console with who ran
 it. There is deliberately no "reset everyone" command; for that, one line of SQL:
