@@ -23,6 +23,7 @@ Works with **ESX, QBCore, Qbox and standalone** — the framework is detected at
   talking ring per teammate. Six positions or drag anywhere, compact mode.
 - **Map blips and name tags** — one blip per teammate, kept on the map even when the
   teammate is far away (the server relays positions), plus coloured name tags with health.
+  Each player sets how far name tags stay visible (10–500 m, default `Config.Nametags.Distance`).
 - **Friendly fire** — off by default for squad members.
 - **Pings** — tap `H` to ping what the centre of the screen looks at; the type is picked
   for you: a vehicle gets a car marker and a car blip and is followed live for the whole
@@ -48,11 +49,29 @@ Works with **ESX, QBCore, Qbox and standalone** — the framework is detected at
 | `ox_lib` | optional (notifications) |
 | `pma-voice` | optional (squad radio) |
 | `ns-pvpchat` | optional (squad chat channel) |
-| `ns-crew` | optional (name tags stay out of each other's way) |
+| `ns-crew` | optional (shared friendly fire protection and name tags) |
+
+## Works with our other scripts
+
+Both are optional and detected at runtime: there is nothing to configure.
+
+**ns-crew** (crews, use its latest version)
+
+- A player can be in a crew and a squad at the same time.
+- Friendly fire protection covers crew mates and squad teammates together.
+- A squad teammate wears the squad name tag, so a player never has two tags.
+
+**ns-pvpchat** (chat)
+
+- Squad members talk in the chat's own SQUAD channel (`/s`).
+- The channel follows the squad: joining, leaving and disbanding update it by themselves.
+- Without ns-pvpchat, the small chat in the squad menu is used. `Config.Chat.UsePvpChat = false` forces it.
 
 ---
 
 ## Installation
+
+> **Pick the right download.** Keymaster offers this asset in two builds: GTA V (Legacy) and GTA V Enhanced. Download the one your server runs. The Enhanced build only starts on FiveM for GTAV Enhanced servers; on a normal server it fails with `does not support the current game (gta5)`.
 
 1. Put the `ns-squad` folder in your resources.
 2. In `server.cfg`, start it **after** your framework and the optional resources:
@@ -174,8 +193,9 @@ Settings → Personal → **Ping duration**: 3 seconds up to `Config.Ping.MaxLif
 
 With `Config.FriendlyFire = false`, squad members cannot hurt each other with weapons:
 
-- Each player's ped joins a relationship group for its squad.
-- The server also cancels weapon hits between members of the same squad.
+- Each player's ped sits in its own relationship group and takes no damage from its teammates' groups.
+- ns-crew uses the same groups, so a player is protected from crew mates and squad teammates at the same time.
+- The hit is never applied, so a teammate never looks dead on another player's screen.
 
 To allow it for a while, for example in a duel between squad members, use
 `SetFriendlyFireOverride` or `SetBlocked` (see [Integration recipes](#integration-recipes)).
