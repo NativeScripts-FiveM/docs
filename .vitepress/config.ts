@@ -108,6 +108,7 @@ export default defineConfig({
       { text: '🛡️ ns-safezone', link: '/scripts/fivem/ns-safezone' },
       { text: '📰 ns-weazelnews', link: '/scripts/fivem/ns-weazelnews' },
       { text: '👥 ns-squad', link: '/scripts/fivem/ns-squad' },
+      { text: '🎁 ns-giveaway', link: '/scripts/fivem/ns-giveaway' },
     ],
 
     socialLinks: [
