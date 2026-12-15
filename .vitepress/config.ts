@@ -109,6 +109,7 @@ export default defineConfig({
       { text: '📰 ns-weazelnews', link: '/scripts/fivem/ns-weazelnews' },
       { text: '👥 ns-squad', link: '/scripts/fivem/ns-squad' },
       { text: '🎁 ns-giveaway', link: '/scripts/fivem/ns-giveaway' },
+      { text: '👻 Phantom Ped', link: '/scripts/fivem/ns-phantomped' },
     ],
 
     socialLinks: [
