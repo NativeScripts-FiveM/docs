@@ -127,6 +127,6 @@ npm install
 npm run build
 ```
 
-`npm run dev` opens a browser test bench (http://localhost:8790): a dock with every kill case (headshot, world death, long/Turkish/XSS names, streaks, bursts), auto kills, game-scene backdrops, the settings menu (saved to localStorage instead of KVP) and server config. Keys: K kill, M my kill, D my death, O settings, H hide dock. The bench is not part of the built NUI.
+`npm run dev` opens a browser test bench (`http://localhost:8790`): a dock with every kill case (headshot, world death, long/Turkish/XSS names, streaks, bursts), auto kills, game-scene backdrops, the settings menu (saved to localStorage instead of KVP) and server config. Keys: K kill, M my kill, D my death, O settings, H hide dock. The bench is not part of the built NUI.
 
 Docs: https://nativescripts.com/docs/
