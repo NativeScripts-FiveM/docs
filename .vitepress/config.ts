@@ -112,7 +112,7 @@ export default defineConfig({
       { text: '👻 Phantom Ped', link: '/scripts/fivem/ns-phantomped' },
       { text: '💀 ns-killfeed', link: '/scripts/fivem/ns-killfeed' },
       { text: '🎲 Party Games', link: '/scripts/fivem/ns-partygames' },
-      { text: '👕 ns-appearance', link: '/scripts/fivem/ns-appearance' },
+      { text: '👕 ns-appearance-rework', link: '/scripts/fivem/ns-appearance-rework' },
     ],
 
     socialLinks: [
