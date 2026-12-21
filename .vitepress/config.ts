@@ -111,6 +111,7 @@ export default defineConfig({
       { text: '🎁 ns-giveaway', link: '/scripts/fivem/ns-giveaway' },
       { text: '👻 Phantom Ped', link: '/scripts/fivem/ns-phantomped' },
       { text: '💀 ns-killfeed', link: '/scripts/fivem/ns-killfeed' },
+      { text: '🎲 Party Games', link: '/scripts/fivem/ns-partygames' },
     ],
 
     socialLinks: [
