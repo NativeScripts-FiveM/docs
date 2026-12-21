@@ -1,4 +1,4 @@
-# ns-appearance-rework
+# illenium-appearance-rework
 
 [illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) v6.0.1 with a redesigned menu by Native Scripts. Only the menu is new: the server logic, database, exports, events and commands are those of illenium-appearance, so scripts that work with it keep working.
 
