@@ -15,6 +15,7 @@
 - A changed part has a red button on its picture that puts only that part back.
 - Clothes come off while you work on what they cover: the top for chest hair, body blemishes and arm or torso tattoos, pants and shoes for leg tattoos, mask and hat for the face, hair, make-up and head tattoos. They go back on when you leave.
 - Hover a piece or a colour to see it on the ped before you pick it.
+- The tattoos of the open body part are listed on the right, each with its own remove button.
 - A dice button next to the piece number picks a random piece (and colour) for that slot only.
 - The ped turns around while you choose a bag.
 - The wearing list shows the colour of each piece (for example 3/12). Pieces of addon packs without a picture show their number and an ADDON label.
