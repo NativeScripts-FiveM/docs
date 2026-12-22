@@ -1,6 +1,22 @@
 # illenium-appearance-rework
 
-[illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) v6.0.1 with a redesigned menu by Native Scripts. Only the menu is new: the server logic, database, exports, events and commands are those of illenium-appearance, so scripts that work with it keep working.
+[illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) v6.0.1 with a redesigned menu by Native Scripts. The server logic, database, exports, events and commands are those of illenium-appearance, so scripts that work with it keep working.
+
+## What is changed
+
+This is a UI rework, with small changes outside the menu:
+
+| File | Change |
+|---|---|
+| `ui/`, `web/dist/ns`, `thumbnails/ns` | New menu and its pictures |
+| `client/ns_ui.lua` | New: gives the menu the clothing collections and the gender labels, and finds clothes that have no model |
+| `client/editor.lua` | Two lines: "Random outfit" skips clothes that have no model |
+| `shared/config.lua` | Uses the new menu and turns on some options, see [below](#settings-that-differ-from-illenium-appearance) |
+| `shared/theme.lua` | New `ns` theme, set as the current one |
+| `locales/` | Corrected texts in ten languages |
+| `fxmanifest.lua` | Loads `client/ns_ui.lua`, author line, repository link removed |
+
+Nothing in `server/` and `sql/` is changed.
 
 ## The `ns` menu
 
