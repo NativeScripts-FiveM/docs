@@ -62,6 +62,7 @@ Edit the `ns` entry in `shared/theme.lua`. The menu reads three values (`"r, g, 
 
 `thumbnails/ns` holds about 11,600 pictures (88 MB), rendered from the game's own models. They work without any setting; every player downloads them once with the resource. Without the folder the menu shows numbers.
 
+- Ped and tattoo pictures are joined into `ped.pack` and `tattoo.pack`, because Keymaster accepts at most 10,000 files per resource.
 - Pictures are stored per DLC collection, so they stay on the right piece on every game build. A piece the pictures do not know (your addon clothing, a newer DLC) shows its number and the icon of its slot, or your own image when [Clothing thumbnails](#clothing-thumbnails) is on.
 - Numbers the game itself has no model for are not listed. Type the number to wear one, for example when your server replaced it with its own piece.
 - A crossed circle is a drawable that shows nothing in game.
