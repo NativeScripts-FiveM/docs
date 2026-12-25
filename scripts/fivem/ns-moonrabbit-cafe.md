@@ -1,6 +1,6 @@
 # Moon Rabbit Cafe (ns-moonrabbit-cafe)
 
-Moon Rabbit, a walk-in cafe map with its own cafe job for FiveM (GTA V). It sits inside an existing building in Vespucci. No dependency. In it: the menu board editor on the office computer, a coffee and cake job, sitting, and a rabbit to pet. Pay needs a framework (ESX, QBCore, Qbox, ND, ox_core, vRP); all the rest runs without one.
+Moon Rabbit, a walk-in cafe map with its own cafe job for FiveM (GTA V). It sits inside an existing building in Vespucci. No dependency. In it: a cafe business for one of your players, with staff, a coffee and cake job, a menu board editor and a cash box on the office computer, plus sitting and a rabbit to pet. The job needs a framework (ESX, QBCore, Qbox, ND, ox_core); all the rest runs without one.
 
 ## Location
 
@@ -10,7 +10,7 @@ Vespucci, Los Santos. Street entrance:
 vector3(-1018.62, -1517.29, 5.61)
 ```
 
-`/ev1` teleports an admin there (needs the `command.ev1` ace, or `command`). All rooms, doors, seats and work positions are listed below.
+All rooms, doors, seats and work positions are listed below.
 
 ## Rooms
 
@@ -24,8 +24,10 @@ vector3(-1018.62, -1517.29, 5.61)
 ## Installation
 
 1. Put `ns-moonrabbit-cafe` into your resources folder.
-2. Add `ensure ns-moonrabbit-cafe` to your server config.
-3. Restart the whole server.
+2. Add `ensure ns-moonrabbit-cafe` to your server config, after your framework.
+3. Add the job (see "Job") and the two items (see "Items").
+4. Restart the whole server.
+5. Give the boss grade to the player who gets the cafe.
 
 **Do not start or restart this resource while players are online.** Loading a new interior into a running game can crash the players near it.
 
@@ -35,15 +37,15 @@ It replaces the building model `vb_44_center` and its far-away version in `vb_44
 
 ## Menu boards
 
-The three boards over the counter and the office monitor show a live menu. A manager stands at the office computer, presses E and edits names, notes, prices and the board colour, or starts from a ready menu. "Hang on the wall" saves it and changes the boards for every player. The menu survives a server restart.
+The three boards over the counter and the office monitor show a live menu. The boss stands at the office computer, presses E and edits names, notes, prices and the board colour, or starts from a ready menu. "Hang on the wall" saves it and changes the boards for every player. The menu survives a server restart.
 
-Who can edit: players with the ace in `Config.ManagerAce`:
+Who can edit: the boss of the cafe job, and players with the ace in `Config.ManagerAce`:
 
 ```cfg
 add_ace group.admin ns-moonrabbit-cafe.manager allow
 ```
 
-A job script can allow its own boss instead. Ready menus are in `Config.Templates`.
+A script can allow other players with `setManager`. Ready menus are in `Config.Templates`.
 
 Server exports:
 
@@ -56,11 +58,43 @@ exports['ns-moonrabbit-cafe']:setMenu(menu)                -- same shape, return
 
 The server event `ns-moonrabbit-cafe:server:menuChanged` runs with the new menu after every change. Charge the price from `getPrice` on the server, never a price from the client.
 
+## Job
+
+The cafe is a normal framework job called `moonrabbit`. Add it once, then give grade 2 to the player who runs the cafe. That player hires the staff.
+
+ESX:
+
+```sql
+INSERT INTO `jobs` (`name`, `label`) VALUES ('moonrabbit', 'Moon Rabbit Cafe');
+INSERT INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`, `skin_male`, `skin_female`) VALUES
+    ('moonrabbit', 0, 'barista', 'Barista', 50, '{}', '{}'),
+    ('moonrabbit', 1, 'lead', 'Shift lead', 75, '{}', '{}'),
+    ('moonrabbit', 2, 'boss', 'Owner', 100, '{}', '{}');
+INSERT INTO `addon_account` (`name`, `label`, `shared`) VALUES ('society_moonrabbit', 'Moon Rabbit Cafe', 1);
+```
+
+QBCore, `qb-core/shared/jobs.lua`:
+
+```lua
+moonrabbit = {
+    label = 'Moon Rabbit Cafe', defaultDuty = true, offDutyPay = false,
+    grades = {
+        ['0'] = { name = 'Barista', payment = 50 },
+        ['1'] = { name = 'Shift lead', payment = 75 },
+        ['2'] = { name = 'Owner', isboss = true, payment = 100 },
+    },
+},
+```
+
+Qbox, `qbx_core/shared/jobs.lua`: the same, with number keys: `[0] =`, `[1] =`, `[2] =`.
+
+Give the cafe to a player: `/setjob <id> moonrabbit 2`
+
 ## Work in the cafe
 
 Guests and workers are players. No NPC guests.
 
-**Worker:** press E at the staff lockers in the storage room to start or end a shift. New orders hang as slips at the top right.
+**Worker:** only players with the cafe job. Press E at the staff lockers in the storage room to start or end a shift. New orders hang as slips at the top right.
 
 - **Coffee**: press E at the espresso machine, press E again when the moon is filled to the gold line, carry the cup to the till.
 - **Cake**: knead at the work table in the kitchen, put the tin in the oven, take the cake out before it burns (you can make a coffee in between), carry it to the till.
@@ -70,8 +104,9 @@ Guests and workers are players. No NPC guests.
 | `Config.Job` | |
 |---|---|
 | `Enabled` | `false` switches the job off |
-| `Name` | framework job that may work here, `false` for everybody |
-| `WorkerShare` | part of the price for the worker, the tip comes on top |
+| `Name` | framework job of the cafe |
+| `BossGrade` | from this grade on: menu, cash box and staff on the office computer |
+| `WorkerShare` | part of the price for the worker, `0.0` to `1.0`; the rest goes to the company account |
 | `Items` | item names, see "Items" |
 | `Fills` | thirst or hunger of one item, in percent |
 
@@ -79,16 +114,19 @@ Guests and workers are players. No NPC guests.
 
 ### Money
 
-The guest pays when the order is sent, the server takes the price from the menu. The worker who serves the order gets `WorkerShare` of the price and the whole tip. An order that nobody makes in 10 minutes, or that is open when the last worker leaves, is paid back; a guest who is offline gets the money on the next visit.
+The guest pays when the order is sent, the server takes the price from the menu. The price goes to the company account of the job when the order is served. The worker gets the tip in cash, the salary comes from your framework. Set `WorkerShare` if the worker should also get a part of the price.
 
-The rest of the price belongs to the cafe. The script keeps no company account, it tells you the amount:
+An order that nobody makes in 10 minutes, or that is open when the last worker leaves, is paid back; a guest who is offline gets the money on the next visit.
+
+**Company account:** `esx_addonaccount` (`society_moonrabbit`), `Renewed-Banking` or `qb-banking`, found automatically. Without one of them the cafe keeps its own cash box, which survives a restart. For another banking script add it to `ACCOUNTS` in `server/main.lua`; the file is open.
+
+**The boss** sees the balance on the office computer and takes money out as cash. "Staff list" opens the boss menu of `esx_society`, `qbx_management` or `qb-management` to hire, promote and fire.
 
 ```lua
+exports['ns-moonrabbit-cafe']:getCafeMoney()     -- balance of the cafe
+
 AddEventHandler('ns-moonrabbit-cafe:server:sold', function(sale)
-    -- sale = { worker, guest, name, price, tip, cafeShare }; guest is nil when they left the server
-    TriggerEvent('esx_addonaccount:getSharedAccount', 'society_cafe', function(account)
-        if account then account.addMoney(sale.cafeShare) end
-    end)
+    -- for logs: sale = { worker, guest, name, price, tip, cafeShare }; cafeShare is already in the account
 end)
 ```
 
@@ -118,7 +156,7 @@ cafe_drink = { name = 'cafe_drink', label = 'Cafe drink', weight = 300, type = '
 cafe_cake = { name = 'cafe_cake', label = 'Moon cake', weight = 300, type = 'item', image = 'cafe_cake.png', unique = false, useable = true, shouldClose = true, description = 'From the Moon Rabbit' },
 ```
 
-## Positions for job scripts
+## Positions
 
 | Place | Coordinates |
 |---|---|
