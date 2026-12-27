@@ -114,6 +114,7 @@ export default defineConfig({
       { text: '🎲 Party Games', link: '/scripts/fivem/ns-partygames' },
       { text: '🐇 Moon Rabbit Cafe', link: '/scripts/fivem/ns-moonrabbit-cafe' },
       { text: '👕 illenium-appearance-rework', link: '/scripts/fivem/illenium-appearance-rework' },
+      { text: '🎯 ox_target-rework', link: '/scripts/fivem/ox_target-rework' },
     ],
 
     socialLinks: [
