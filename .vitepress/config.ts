@@ -113,6 +113,7 @@ export default defineConfig({
       { text: '💀 ns-killfeed', link: '/scripts/fivem/ns-killfeed' },
       { text: '🎲 Party Games', link: '/scripts/fivem/ns-partygames' },
       { text: '🐇 Moon Rabbit Cafe', link: '/scripts/fivem/ns-moonrabbit-cafe' },
+      { text: '🐼 Panda Cafe', link: '/scripts/fivem/ns-pandacafe' },
       { text: '👕 illenium-appearance-rework', link: '/scripts/fivem/illenium-appearance-rework' },
       { text: '🎯 ox_target-rework', link: '/scripts/fivem/ox_target-rework' },
     ],
