@@ -1,16 +1,17 @@
 # Moth Lantern
 
-Animated addon SMG for FiveM, weapon code `WEAPON_MOTH`. Five moths sleep on the gun. When you fire they take off and circle the barrel, the leaves open around the lantern and the gems light up. The purple liquid in the magazine sinks with every round. When you stop, the moths land again.
+Animated addon SMG for FiveM, weapon code `WEAPON_MOTH`. Five moths live on the gun. When you fire, three of them take off and circle the barrel while the leaves open around the lantern. They land again on their own, or while you reload. The other two stretch their wings from time to time, also when you do not fire.
 
 ## Features
 
+- No script: every movement is an animation in the weapon files, so the resource uses no script time.
 - Addon weapon, no replacement: the game's own SMG stays untouched.
-- Five animated moths that lift off, fly with a dust trail, and land again.
+- Moths that lift off on the first shot, fly with a dust trail, and land again.
 - Leaves that open around the lantern flame, swinging pendants, glowing inlay and gems.
-- Liquid ammo gauge: the magazine shows how many rounds are left and fills up after a reload.
+- A magazine filled with glowing purple liquid.
 - Works in third person, first person and with the iron sights.
 - Uses the game's own SMG handling: 30 rounds, SMG ammo, SMG animations.
-- Lower detail models for guns that are far away. The animated parts load only when a player owns the gun or sees it nearby.
+- Lower detail models for guns that are far away.
 - Item examples for ESX, ox_inventory, QBCore and Qbox, with an inventory icon.
 
 ## Installation
@@ -84,6 +85,7 @@ Edit `meta/weapons.meta`. The default damage is `22.0` per round.
 ## Notes
 
 - Restart the server, not only the resource, after you install or update it. Streamed weapons do not reload safely on a live client.
-- The game does not send other players' ammo counts. The liquid level on another player's gun is an estimate based on their shots.
+- The moths fly for about five seconds after a shot, then land. If you keep firing, they take off again.
+- The resource has no script, so the game's own weapon wheel may not show a name. Add this line to any client script of your server if you need it: `AddTextEntry('WEAPON_MOTH', 'Moth Lantern')`. Inventory scripts use their own label.
 - Do not run it with another resource that also adds `WEAPON_MOTH`.
 - Made for GTA V Legacy.
